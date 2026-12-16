@@ -22,5 +22,34 @@ public class Ejercicio1 {
         }
         System.out.println();
 
+
+        int pares = 0;
+        int impares = 0;
+        int mayor = num[0];
+        int menor = num[0];
+        int suma = 0;
+        for (int i = 0; i < num.length; i++) {
+            if (num[i] % 2 == 0) {
+                pares++;
+            } else {
+                impares++;
+            }
+            if (num[i] > mayor) {
+                mayor = num[i];
+            }
+            if (num[i] < menor) {
+                menor = num[i];
+            }
+            suma += num[i];
+        }
+        double media = (double) suma / num.length;
+
+        System.out.println("Pares: " + pares);
+        System.out.println("Impares: " + impares);
+        System.out.println("mayor: " +  mayor);
+        System.out.println("menor: " + menor);
+        System.out.println("suma: " + suma);
     }
 }
+
+
