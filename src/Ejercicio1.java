@@ -1,19 +1,26 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class Ejercicio1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int i = 0;
-        System.out.println("¿Cuantos numeros quieres generar? ");
-        int tamano = sc.nextInt();
-        System.out.print("Números: ");
-        int[] num = new int[tamano];
+        Random random = new Random();
 
-        for (i = 0; i == tamano-1 ; i++){
-            System.out.println("Número: ");
-            num[i] = sc.nextInt();
+        int tamano;
+        do {
+            System.out.print("¿Cuántos números quieres generar? ");
+            tamano = sc.nextInt();
+        } while (tamano < 5 || tamano > 15);
+        int[] num = new int[tamano];
+        for (int i = 0; i < num.length; i++) {
+            num[i] = random.nextInt(100) + 1;
         }
 
-        System.out.println(num[0]);
+        System.out.print("Números: ");
+        for (int i = 0; i < num.length; i++) {
+            System.out.print(num[i] + " ");
+        }
+        System.out.println();
+
     }
 }
